@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | Maa Tara Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .invoice-card {
+            background: #ffffff;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            padding: 35px;
+            text-align: center;
+            border-top: 6px solid #2ecc71;
+        }
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: #e8f8f0;
+            color: #2ecc71;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+        }
+        h1 { color: #2c3e50; font-size: 24px; margin-bottom: 8px; }
+        .thank-you { color: #7f8c8d; font-size: 14px; margin-bottom: 25px; }
+        .order-meta {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            border: 1px dashed #cbd5e1;
+        }
+        .summary-table { width: 100%; margin-bottom: 30px; border-collapse: collapse; text-align: left; }
+        .summary-table th { font-size: 12px; text-transform: uppercase; color: #94a3b8; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+        .summary-table td { padding: 15px 0; font-size: 15px; color: #334155; border-bottom: 1px solid #f1f5f9; }
+        .total-row td { font-weight: bold; font-size: 16px; color: #1e293b; border-bottom: none; padding-top: 20px; }
+        .btn-group { display: flex; gap: 10px; }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #ff4d4d; color: white; }
+        .btn-primary:hover { background: #e03a3a; }
+        .btn-secondary { background: #f1f5f9; color: #475569; }
+        .btn-secondary:hover { background: #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-card">
+        <!-- সবুজ টিক চিহ্ন আইকন (HTML এনটিটি কোড দিয়ে তৈরি) -->
+        <div class="success-icon">&#10003;</div>
+        
+        <h1>Order Successfully Placed!</h1>
+        <p class="thank-you">Thank you for your purchase. Your food is being prepared with love.</p>
+        
+        <!-- অর্ডার নম্বর ও তারিখ (সরাসরি HTML টেক্সট) -->
+        <div class="order-meta">
+            <span><strong>Order ID:</strong> #MTR-854920</span>
+            <span><strong>Status:</strong> Paid (Online)</span>
+        </div>
+        
+        <!-- বিল বা রসিদ সামারি টেবিল -->
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th style="text-align: right;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        Chicken Thali & Biryani Combo <br>
+                        <small style="color:#94a3b8">Qty: 1</small>
+                    </td>
+                    <td style="text-align: right; font-weight: 500;">&#8377;150.00</td>
+                </tr>
+                <tr>
+                    <td>Delivery Fee</td>
+                    <td style="text-align: right; color: #2ecc71;">FREE</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Total Amount</td>
+                    <td style="text-align: right; color: #2ecc71;">&#8377;150.00</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        
+        <div class="btn-group">
+            <a href="menu.html" class="btn btn-secondary">Order More</a>
+            <a href="index.html" class="btn btn-primary">Go to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

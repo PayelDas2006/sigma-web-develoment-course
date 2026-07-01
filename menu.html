@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - Maa Tara Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <a href="Home" class="back-btn">Go to home</a>
+    <style>
+        /* বেসিক রিসেট */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #f4f6f9;
+            color: #373131;
+            overflow: hidden; /* মূল উইন্ডোর স্ক্রোল বন্ধ */
+        }
+
+        /* স্প্লিট লেআউট কন্টেইনার */
+        .google-layout {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* বাম পাশের মেইন কন্টেন্ট অংশ (যেখানে আপনার সব টেক্সট আছে) */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://unsplash.com') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .back-btn {
+            color: #ff4d4d;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .main-content h1 {
+            font-size: 2.8rem;
+            color: #ffbe33;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .rating-line {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+
+        .tags-line {
+            font-size: 1rem;
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        /* বাটন গ্রুপ স্টাইল */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: white;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 5px rgba(128, 100, 100, 0.2);
+        }
+
+        /* ট্যাব মেনু স্টাইল */
+        .tab-menu {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            width: 100%;
+            padding-bottom: 8px;
+        }
+
+        .tab-item {
+            color: #837474;
+            text-decoration: none;
+            font-size: 1rem;
+            padding-bottom: 5px;
+        }
+
+        .tab-item.active {
+            color: #ffbe33;
+            border-bottom: 2px solid #ffbe33;
+            font-weight: bold;
+        }
+
+        .food-tags {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #ffbe33;
+        }
+
+        /* ইনফো বক্স স্টাইল */
+        .info-box {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #eee;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* ডান পাশের গুগল বিজনেস স্টাইল ফটো প্যানেল */
+        .side-photo-panel {
+            width: 400px;
+            height: 100vh;
+            background-color: #111;
+            overflow-y: scroll; /* ওপর-নিচ স্ক্রোল অন */
+            scroll-behavior: smooth;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* প্যানেলের ভেতরের প্রতিটি ছবি */
+        .side-photo-panel img {
+            width: 100%;
+            height: 250px; /* নির্দিষ্ট উচ্চতা যাতে ছবি নষ্ট না হয় */
+            object-fit: cover; /* ছবি পারফেক্টলি ফিট করার মেইন কমান্ড */
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .side-photo-panel img:hover {
+            transform: scale(1.02);
+        }
+
+        /* স্ক্রোলবার কাস্টমাইজেশন */
+        .side-photo-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+        .side-photo-panel::-webkit-scrollbar-track {
+            background: #222;
+        }
+        .side-photo-panel::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+        /* স্ক্রোল করানোর গোল বাটনের মডার্ন স্টাইল */
+.scroll-control-btn {
+    position: absolute;
+    left: 50%;
+    right: 20px;
+    transform: translateX(-50%);
+    background-color: #ffbe33; /* আপনার থিমের সাথে মিলানো গোল্ডেন কালার */
+    color: #111;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-up { top: 15px; }   /* ওপরের বাটন পজিশন */
+.btn-down { bottom: 15px; } /* নিচের বাটন পজিশন */
+
+/* পুরো প্যানেলটিকে বাটনের সাপেক্ষে পজিশন করার জন্য */
+.side-photo-panel {
+    position: relative;
+    scroll-behavior: smooth;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+}
+    </style>
+</head>
+<body>
+
+    <div class="google-layout">
+        
+        <!-- বাম পাশের মেইন কন্টেন্ট অংশ -->
+        <div class="main-content">
+            <a href="#" class="back-btn">Back to Home</a>
+            
+            <h1>Maa Tara Restaurant - Khanpur</h1>
+            
+            <div class="rating-line">4.7 ★ (3.6K Reviews) • ₹200-1,200</div>
+            <div class="tags-line">Family-friendly • Vegetarian options</div>
+            
+            <!-- অ্যাকশন বাটনসমূহ -->
+            <div class="button-group">
+                <a href="index.html" class="btn">🌐 Website</a>
+                <a href="index.html" class="btn" style="background-color: #ffbe33;">🛒 Order online</a>
+                <a href="#" class="btn">📍 Directions</a>
+                <a href="#" class="btn">📞 Call</a>
+            </div>
+            
+            <!-- নেভিগেশন ট্যাবসমূহ -->
+            <div class="tab-menu">
+                <a href="#" class="tab-item">Overview</a>
+                <a href="#" class="tab-item active">Menu</a>
+                <a href="#" class="tab-item">Reviews</a>
+                <a href="#" class="tab-item">Photos</a>
+            </div>
+            
+            <div class="food-tags">📍 Food 1 📍 Food 2</div>
+            
+            <!-- ঠিকানা ও সময়সূচী -->
+            <div class="info-box">
+                📍 <strong>Address:</strong> Khanpur, Purba Bardhaman, West Bengal<br>
+                🕒 <strong>Time:</strong> Opens 7:00 AM - 10:00 PM
+            </div>
+        </div>
+
+        <div class="side-photo-panel" id="photopanel">
+            <button class="scroll-control-btn btn-up" onclick="scrollGallery(-260)"></button>
+        <div class="side-photo-panel">
+            <img width="250" src="https://images.unsplash.com/photo-1708184528306-f75a0a5118ee?q=80&w=1110&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"" alt="Biryani">
+            <img width="200" src="https://images.unsplash.com/photo-1680993032090-1ef7ea9b51e5?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"alt="Thali">
+            <img width="200"src= "https://images.unsplash.com/photo-1676700310660-e92d03e259c3?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Luchi">
+        </div>
+
+    </div>
+
+</body>
+</html>

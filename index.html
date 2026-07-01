@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maa Tara Restaurant - Home</title>
+    <!-- প্রফেশনাল গুগল ফন্ট এবং আইকন প্যাক -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        /* Real Website Architecture Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body, html {
+        
+            background-color: #af9e9e;
+            overflow-y:  auto;
+            overflow-x: hidden;
+            height:auto; 
+            min-height: 100%;/* মেইন উইন্ডোর স্ক্রোল বন্ধ */
+        }
+
+        /* প্রফেশনাল টপ নেভিগেশন বার (Navbar) */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+        }
+
+        .navbar .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffbe33;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover,
+        .navbar .nav-links a.active {
+            color: #ffbe33;
+        }
+
+        /* স্প্লিট স্ক্রিন মেইন লেআউট */
+        .google-layout {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            padding-top: 0;
+        }
+
+        /* বাম পাশের প্রিমিয়াম হিরো ব্যানার */
+        .main-content {
+            flex: 1;
+            padding: 50px 50px 50px 80px;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.85)), url('https://unsplash.com') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* অ্যানিমেটেড ব্র্যান্ড হেডিং */
+        .main-content h1 {
+            font-size: 3.8rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .main-content h1 span {
+            color: #ffbe33;
+        }
+
+        /* সাব-হেডিং এবং ট্যাগলাইন */
+        .tagline {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            margin-bottom: 35px;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tagline i {
+            color: #ffbe33;
+        }
+
+        /* ইন্টারঅ্যাক্টিভ বাটন গ্রুপ */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .btn-order {
+            background-color: #ffbe33;
+            color: #111;
+            box-shadow: 0 4px 15px rgba(255, 190, 51, 0.3);
+        }
+
+        .btn-order:hover {
+            background-color: #e6a71e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 190, 51, 0.5);
+        }
+
+        .btn-about {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-about:hover {
+            background-color: white;
+            color: #111;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        /* ডান পাশের সাইড প্যানেল (ফটো ও ফর্ম) */
+        .side-panel {
+            width: 430px;
+            height: 100vh;
+            background-color: #121212;
+            border-left: 1px solid #222;
+            overflow-y: auto;
+            padding: 100px 24px 30px 24px; /* টপ নেভবারের জন্য ওপরের প্যাডিং বাড়ানো হয়েছে */
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* হাই-কোয়ালিটি ইমেজ কার্ড */
+        .side-panel img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .side-panel img:hover {
+            transform: scale(1.02);
+        }
+
+        /* প্রিমিয়াম কন্ট্যাক্ট ফর্ম বক্স */
+        .contact-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .contact-box h3 {
+            color: #ffbe33;
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        /* মডার্ন ইনপুট ফিল্ডস */
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #ffbe33;
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 10px rgba(255, 190, 51, 0.15);
+        }
+
+        /* সাবমিট বাটন */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #ffbe33;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            background-color: #e6a71e;
+            box-shadow: 0 4px 15px rgba(255, 190, 51, 0.3);
+        }
+
+        /* স্ক্রোলবার লুকিয়ে রাখার জন্য */
+        .side-panel::-webkit-scrollbar {
+            width: 0px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- রিয়েল ওয়েবসাইট স্ট্যান্ডার্ড নেভিগেশন বার -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Maa Tara Restaurant</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="#">Reviews</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="google-layout">
+        
+        <!-- বাম পাশের মূল ব্র্যান্ডিং ব্যানার সেকশন -->
+        <div class="main-content">
+            <h1>Welcome to <br><span>Maa Tara Restaurant</span></h1>
+            
+            <div class="tagline">
+                <i class="fa-solid fa-square-check"></i> Fresh Local Ingredients & Homemade Taste
+            </div>
+            
+            <!-- ইন্টারেক্টিভ অ্যাকশন বাটন (সরাসরি menu.html লিংক করা) -->
+            <div class="button-group">
+                <a href="menu.html" class="btn btn-order">
+                    <i class="fa-solid fa-utensils"></i> Order Now
+                </a>
+                <a href="#" class="btn btn-about">
+                    <i class="fa-solid fa-circle-info"></i> About Us
+                </a>
+            </div>
+        </div>
+
+        <!-- ডান পাশের প্রিমিয়াম কন্টেন্ট এবং কন্ট্যাক্ট প্যানেল -->
+        <div class="side-panel">
+            <!-- খাবারের ছবিসমূহ -->
+            <img width="300" src="https://images.unsplash.com/photo-1708184528306-f75a0a5118ee?q=80&w=1110&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Biryani" alt="Biryani">
+     
+            <img width="300"src= "https://images.unsplash.com/photo-1680993032090-1ef7ea9b51e5?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Thali">
+            <img width="300"src= "https://images.unsplash.com/photo-1676700310660-e92d03e259c3?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Thali">
+            
+            <!-- কন্ট্যাক্ট ফর্ম কার্ড -->
+            <div class="contact-box">
+                <h3><i class="fa-solid fa-envelope-open-text"></i> Contact Us</h3>
+                <form action="#">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Your email" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Contact Us</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+<footer>
+    <p>& copy ; 2026 Maa Tara Resturant.All Rights Reserved.</p>
+</footer>
+</body>
+</html>
